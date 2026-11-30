@@ -5,18 +5,23 @@ import { HStack } from "@astryxdesign/core/HStack";
 import { Text } from "@astryxdesign/core/Text";
 import { TopNav, TopNavHeading } from "@astryxdesign/core/TopNav";
 import { VStack } from "@astryxdesign/core/VStack";
+import ThemeToggle, { type ColorMode } from "./components/ThemeToggle";
 import TodoInput from "./components/TodoInput";
 import TodoList from "./components/TodoList";
 import Header from "./components/Header";
 import AuthModal from "./components/AuthModal";
 import { API_ENDPOINTS } from "./config/api";
 
+interface AppProps {
+  onThemeModeChange: (mode: ColorMode) => void;
+}
+
 interface Todo {
   text: string;
   completed: boolean;
 }
 
-function App() {
+function App({ onThemeModeChange }: AppProps) {
   const [todos, setTodos] = useState<Todo[]>([]);
   const [isLoadingTodos, setIsLoadingTodos] = useState<boolean>(true);
   const [todoValue, setTodoValue] = useState<string>("");
@@ -374,6 +379,7 @@ function App() {
           endContent={
             userName ? (
               <HStack className="topbar-account" gap={3}>
+                <ThemeToggle onChange={onThemeModeChange} />
                 <Text type="supporting">{userFullName || userName}</Text>
                 <Button
                   label="Sign out"
@@ -389,7 +395,12 @@ function App() {
       height="auto"
       variant="wash"
     >
-      {showModal && <AuthModal onAuthSuccess={handleAuthSuccess} />}
+      {showModal && (
+        <AuthModal
+          onAuthSuccess={handleAuthSuccess}
+          onThemeModeChange={onThemeModeChange}
+        />
+      )}
       <VStack
         as="section"
         className="task-workspace"

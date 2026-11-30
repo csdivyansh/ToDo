@@ -39,7 +39,7 @@ rounded:
 
 **Creative North Star: "The Daily Checklist"**
 
-ToDo uses Astryx Core's neutral theme and component grammar rather than a local imitation. Figtree, grayscale surfaces, and a centered checklist keep the interface direct and easy to scan; the system color scheme selects light or dark mode.
+ToDo uses Astryx Core's neutral theme and component grammar rather than a local imitation. Figtree, grayscale surfaces, and a centered checklist keep the interface direct and easy to scan; system appearance is the first-use default, with a persistent Astryx Switch for explicit light or dark mode.
 
 The required account dialog preserves the existing sign-in flow. Once signed in, the task list remains the primary surface, with completion state and actions close to each task.
 
@@ -47,7 +47,7 @@ The required account dialog preserves the existing sign-in flow. Once signed in,
 - Astryx Core components and neutral theme tokens are the visual source of truth.
 - One centered, uninterrupted daily task list.
 - Figtree typography across navigation, content, and controls.
-- System light and dark modes with semantic colors reserved for status.
+- System-default light/dark mode with a persistent Astryx Switch and semantic status colors.
 
 ## Colors
 
@@ -150,7 +150,7 @@ Astryx's controls use compact rounded corners (10px in the inspected button and 
 
 ### Do:
 - **Do** use installed Astryx Core components and neutral theme tokens as the source of truth.
-- **Do** preserve system light/dark mode and semantic status colors.
+- **Do** default to system light/dark mode, persist explicit user selections, and reserve semantic colors for status.
 - **Do** keep the task list as the primary, uninterrupted surface.
 - **Do** keep task actions labeled and keyboard-focusable.
 
