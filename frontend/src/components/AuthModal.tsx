@@ -14,7 +14,7 @@ interface AuthModalProps {
 type AuthMode = "login" | "signup";
 
 function AuthModal({ onAuthSuccess }: AuthModalProps) {
-  const [mode, setMode] = useState<AuthMode>("signup");
+  const [mode, setMode] = useState<AuthMode>("login");
   const [userName, setUserName] = useState("");
   const [name, setName] = useState("");
   const [password, setPassword] = useState("");
