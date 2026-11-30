@@ -1,4 +1,10 @@
 import { useState, useEffect } from "react";
+import { AppShell } from "@astryxdesign/core/AppShell";
+import { Button } from "@astryxdesign/core/Button";
+import { HStack } from "@astryxdesign/core/HStack";
+import { Text } from "@astryxdesign/core/Text";
+import { TopNav, TopNavHeading } from "@astryxdesign/core/TopNav";
+import { VStack } from "@astryxdesign/core/VStack";
 import TodoInput from "./components/TodoInput";
 import TodoList from "./components/TodoList";
 import Header from "./components/Header";
@@ -24,10 +30,6 @@ function App() {
     const saved = localStorage.getItem("userFullName");
     return saved || "";
   });
-  const [authToken, setAuthToken] = useState<string>(() => {
-    const saved = localStorage.getItem("authToken");
-    return saved || "";
-  });
   const [showModal, setShowModal] = useState<boolean>(() => {
     const saved = localStorage.getItem("authToken");
     return !saved;
@@ -35,9 +37,6 @@ function App() {
   const [showWelcome, setShowWelcome] = useState<boolean>(() => {
     const saved = localStorage.getItem("authToken");
     return !!saved; // Show welcome animation if authenticated
-  });
-  const [darkMode, setDarkMode] = useState<boolean>(() => {
-    return window.matchMedia("(prefers-color-scheme: dark)").matches;
   });
 
   function persistData(newList: Todo[]): void {
@@ -160,36 +159,6 @@ function App() {
 
     loadTodos();
   }, [userName]); // Re-run when userName changes
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-    const handleThemeChange = (event: MediaQueryListEvent) => {
-      setDarkMode(event.matches);
-    };
-
-    mediaQuery.addEventListener("change", handleThemeChange);
-
-    return () => {
-      mediaQuery.removeEventListener("change", handleThemeChange);
-    };
-  }, []);
-
-  useEffect(() => {
-    const root = document.getElementById("root");
-    if (root) {
-      if (darkMode) {
-        root.classList.add("dark-mode");
-        root.classList.remove("light-mode");
-        document.body.classList.add("dark-mode");
-        document.body.classList.remove("light-mode");
-      } else {
-        root.classList.remove("dark-mode");
-        root.classList.add("light-mode");
-        document.body.classList.remove("dark-mode");
-        document.body.classList.add("light-mode");
-      }
-    }
-  }, [darkMode]);
 
   async function handleAddTodos(newTodo: string): Promise<void> {
     if (newTodo !== "") {
@@ -331,7 +300,6 @@ function App() {
   ): void {
     setUserName(userName);
     setUserFullName(name);
-    setAuthToken(token);
     localStorage.setItem("userName", userName);
     localStorage.setItem("userFullName", name);
     localStorage.setItem("authToken", token);
@@ -368,7 +336,6 @@ function App() {
   function handleLogout(): void {
     setUserName("");
     setUserFullName("");
-    setAuthToken("");
     setTodos([]);
     localStorage.removeItem("userName");
     localStorage.removeItem("userFullName");
@@ -379,70 +346,79 @@ function App() {
   }
 
   return (
-    <div className={darkMode ? "dark-mode" : "light-mode"}>
+    <AppShell
+      topNav={
+        <TopNav
+          heading={
+            <TopNavHeading
+              heading="ToDo"
+              headingHref="/"
+              logo={
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M7 12.5 10.2 16 17.5 8"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              }
+            />
+          }
+          endContent={
+            userName ? (
+              <HStack className="topbar-account" gap={3}>
+                <Text type="supporting">{userFullName || userName}</Text>
+                <Button
+                  label="Sign out"
+                  size="sm"
+                  onClick={handleLogout}
+                />
+              </HStack>
+            ) : undefined
+          }
+        />
+      }
+      contentPadding={0}
+      height="auto"
+      variant="wash"
+    >
       {showModal && <AuthModal onAuthSuccess={handleAuthSuccess} />}
-      {userName && (
-        <button
-          onClick={handleLogout}
-          style={{
-            position: "fixed",
-            bottom: "20px",
-            right: "20px",
-            borderRadius: "14px",
-            background: darkMode ? "#f2dfc2" : "#fff2dd",
-            color: darkMode ? "#5f3b20" : "#5f3b20",
-            padding: "8px 12px",
-            border: darkMode ? "1px solid #b08a62" : "1px solid #b9936b",
-            outline: "none",
-            fontSize: "0.9rem",
-            cursor: "pointer",
-            transition: "background 200ms",
-            zIndex: 1000,
-          }}
-          onMouseEnter={(e) =>
-            (e.currentTarget.style.background = darkMode
-              ? "#f7e7cf"
-              : "#fff7ea")
-          }
-          onMouseLeave={(e) =>
-            (e.currentTarget.style.background = darkMode
-              ? "#f2dfc2"
-              : "#fff2dd")
-          }
-        >
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-            <polyline points="16 17 21 12 16 7" />
-            <line x1="21" y1="12" x2="9" y2="12" />
-          </svg>
-        </button>
-      )}
-      <Header userName={userFullName || userName} showWelcome={showWelcome} />
-
-      <TodoInput
-        todoValue={todoValue}
-        setTodoValue={setTodoValue}
-        handleAddTodos={handleAddTodos}
-        isEditing={isEditing}
-      />
-      <TodoList
-        handleDeleteTodos={handleDeleteTodos}
-        handleEditTodos={handleEditTodos}
-        handleToggleComplete={handleToggleComplete}
-        handleReorderTodos={handleReorderTodos}
-        todos={todos}
-        loading={isLoadingTodos}
-      />
-    </div>
+      <VStack
+        as="section"
+        className="task-workspace"
+        gap={6}
+        width="100%"
+        maxWidth={720}
+      >
+        <Header
+          userName={userFullName || userName}
+          showWelcome={showWelcome}
+          completedCount={todos.filter((todo) => todo.completed).length}
+          totalCount={todos.length}
+        />
+        <TodoInput
+          todoValue={todoValue}
+          setTodoValue={setTodoValue}
+          handleAddTodos={handleAddTodos}
+          isEditing={isEditing}
+        />
+        <TodoList
+          handleDeleteTodos={handleDeleteTodos}
+          handleEditTodos={handleEditTodos}
+          handleToggleComplete={handleToggleComplete}
+          handleReorderTodos={handleReorderTodos}
+          todos={todos}
+          loading={isLoadingTodos}
+        />
+      </VStack>
+    </AppShell>
   );
 }
 

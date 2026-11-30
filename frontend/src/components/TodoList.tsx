@@ -1,4 +1,8 @@
-import { DragEvent, useEffect, useState } from "react";
+import { useEffect, useState, type DragEvent } from "react";
+import { Heading } from "@astryxdesign/core/Heading";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
+import { Text } from "@astryxdesign/core/Text";
+import { VStack } from "@astryxdesign/core/VStack";
 import TodoCard from "./TodoCard";
 
 interface Todo {
@@ -20,7 +24,6 @@ interface Particle {
   y: number;
   vx: number;
   vy: number;
-  color: string;
   life: number;
 }
 
@@ -39,7 +42,6 @@ export default function TodoList({
   const [quote, setQuote] = useState<{ text: string; author: string } | null>(
     null,
   );
-  const todosPerPage = 5;
 
   useEffect(() => {
     const allCompleted =
@@ -82,15 +84,6 @@ export default function TodoList({
   };
 
   const createFireworks = () => {
-    const colors = [
-      "#ff0000",
-      "#00ff00",
-      "#0000ff",
-      "#ffff00",
-      "#ff00ff",
-      "#00ffff",
-      "#ffa500",
-    ];
     const newParticles: Particle[] = [];
 
     for (let i = 0; i < 100; i++) {
@@ -101,16 +94,15 @@ export default function TodoList({
         y: 50,
         vx: Math.cos(angle) * velocity,
         vy: Math.sin(angle) * velocity,
-        color: colors[Math.floor(Math.random() * colors.length)],
         life: 1,
       });
     }
 
     setParticles(newParticles);
-    animateParticles(newParticles);
+    animateParticles();
   };
 
-  const animateParticles = (initialParticles: Particle[]) => {
+  const animateParticles = () => {
     let frame = 0;
     const maxFrames = 60;
 
@@ -166,158 +158,90 @@ export default function TodoList({
     setDragOverIndex(null);
   };
 
-  const todoPages = Array.from(
-    { length: Math.max(1, Math.ceil(todos.length / todosPerPage)) },
-    (_unused, pageIndex) => {
-      const start = pageIndex * todosPerPage;
-      const end = start + todosPerPage;
-      return {
-        pageIndex,
-        todos: todos.slice(start, end),
-        start,
-      };
-    },
-  );
-
   if (loading) {
     return (
-      <div className="main loading-shell" aria-live="polite" aria-busy="true">
-        <div
-          className="simple-loader"
-          role="status"
-          aria-label="Loading todos"
-        />
-        <p className="loading-title">Loading todos...</p>
-      </div>
+      <section className="loading-shell" aria-live="polite" aria-busy="true">
+        <p className="loading-title">Loading your tasks...</p>
+        <ul className="loading-skeleton" aria-hidden="true">
+          {[0, 1, 2].map((row) => (
+            <li className="skeleton-row" key={row}>
+              <Skeleton width="var(--spacing-5)" height="var(--spacing-5)" radius="rounded" />
+              <Skeleton
+                width={row === 1 ? "30%" : "45%"}
+                height="var(--spacing-1-5)"
+                radius="rounded"
+              />
+            </li>
+          ))}
+        </ul>
+      </section>
     );
   }
 
   return (
-    <div style={{ position: "relative" }}>
+    <section className="task-list-area" aria-label="Your tasks">
       {showFireworks && (
-        <div
-          style={{
-            position: "fixed",
-            top: 0,
-            left: 0,
-            width: "100%",
-            height: "100%",
-            pointerEvents: "none",
-            zIndex: 9999,
-            overflow: "hidden",
-          }}
-        >
-          {particles.map((particle, i) => (
-            <div
-              key={i}
-              style={{
-                position: "absolute",
-                left: `${particle.x}%`,
-                top: `${particle.y}%`,
-                width: "8px",
-                height: "8px",
-                borderRadius: "50%",
-                backgroundColor: particle.color,
-                opacity: particle.life,
-                boxShadow: `0 0 10px ${particle.color}`,
-                transition: "all 0.016s linear",
-              }}
-            />
-          ))}
-          <div
-            style={{
-              position: "absolute",
-              top: "50%",
-              left: "50%",
-              transform: "translate(-50%, -50%)",
-              fontSize: "3rem",
-              fontWeight: "bold",
-              color: "#ffd700",
-              textShadow: "0 0 20px #ffd700, 0 0 40px #ff6b6b",
-              animation: "celebrate 0.5s ease-in-out",
-            }}
+        <aside className="celebration" aria-live="polite">
+          <ul className="celebration-particles" aria-hidden="true">
+            {particles.map((particle, i) => (
+              <li
+                className="celebration-particle"
+                key={i}
+                style={{
+                  left: `${particle.x}%`,
+                  top: `${particle.y}%`,
+                  opacity: particle.life,
+                }}
+              />
+            ))}
+          </ul>
+          <Heading
+            level={2}
+            type="display-2"
+            className="celebration-message"
           >
-            🎉 All Done! 🎉
-          </div>
-        </div>
+            All done!
+          </Heading>
+        </aside>
       )}
       {todos.length === 0 ? (
-        <div className="main">
-          <div
-            style={{
-              textAlign: "center",
-              padding: "2rem",
-              maxWidth: "600px",
-              margin: "0 auto",
-            }}
-          >
-            <p
-              style={{
-                fontSize: "1.3rem",
-                fontStyle: "italic",
-                color: "#000000",
-                marginBottom: "1rem",
-                lineHeight: "1.6",
-              }}
-            >
-              "{quote?.text}"
-            </p>
-            <p style={{ fontSize: "1rem", color: "#1f1a1a" }}>
-              — {quote?.author}
-            </p>
-          </div>
-        </div>
+        <VStack as="section" className="empty-state" gap={3} align="center">
+          <Heading level={2}>A clear page.</Heading>
+          <blockquote className="empty-quote">
+            {quote ? (
+              <>
+                <Text as="p" color="secondary">
+                  “{quote.text}”
+                </Text>
+                <cite>— {quote.author}</cite>
+              </>
+            ) : (
+              <Text as="p" color="secondary">
+                Your next task can start here.
+              </Text>
+            )}
+          </blockquote>
+        </VStack>
       ) : (
-        <div
-          className="todoPages main"
-          style={
-            todoPages.length <= 2
-              ? {
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "flex-start",
-                  paddingTop: "2rem",
-                  flexWrap: "wrap",
-                  gap: "2rem",
-                }
-              : {}
-          }
-        >
-          {todoPages.map((page) => (
-            <section
-              key={page.pageIndex}
-              className="todoPage"
-              aria-label={`Todo page ${page.pageIndex + 1}`}
-              style={todoPages.length <= 2 ? { flex: "0 0 auto" } : {}}
-            >
-              <ul>
-                {page.todos.map((todo, offsetIndex) => {
-                  const index = page.start + offsetIndex;
-
-                  return (
-                    <TodoCard
-                      key={index}
-                      index={index}
-                      todo={todo}
-                      isDragging={draggedIndex === index}
-                      isDragOver={
-                        dragOverIndex === index && draggedIndex !== index
-                      }
-                      onDragStart={() => handleDragStart(index)}
-                      onDragOver={(event) => handleDragOver(event, index)}
-                      onDrop={(event) => handleDrop(event, index)}
-                      onDragEnd={handleDragEnd}
-                      handleDeleteTodo={handleDeleteTodos}
-                      handleEditTodo={handleEditTodos}
-                      handleToggleComplete={handleToggleComplete}
-                    />
-                  );
-                })}
-              </ul>
-            </section>
+        <ul className="todo-list">
+          {todos.map((todo, index) => (
+            <TodoCard
+              key={`${todo.text}-${index}`}
+              index={index}
+              todo={todo}
+              isDragging={draggedIndex === index}
+              isDragOver={dragOverIndex === index && draggedIndex !== index}
+              onDragStart={() => handleDragStart(index)}
+              onDragOver={(event) => handleDragOver(event, index)}
+              onDrop={(event) => handleDrop(event, index)}
+              onDragEnd={handleDragEnd}
+              handleDeleteTodo={handleDeleteTodos}
+              handleEditTodo={handleEditTodos}
+              handleToggleComplete={handleToggleComplete}
+            />
           ))}
-        </div>
+        </ul>
       )}
-    </div>
+    </section>
   );
 }
