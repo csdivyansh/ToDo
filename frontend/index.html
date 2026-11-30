@@ -1,16 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <!--
+      THESIS: Astryx's task components make the daily list one focused workspace, not a dashboard.
+      OWN-WORLD: Astryx Core's neutral theme, native components, Figtree typography, and system light/dark mode.
+      STORY: See today's tasks and completion state, then add, reorder, edit, complete, or remove a task.
+      FIRST VIEWPORT: The compact brand bar and single-column task workspace sit behind the required account dialog until sign-in.
+      FORM: Operate; use real Astryx components and theme tokens, keeping the task list uninterrupted and scannable.
+    -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Press+Start+2P&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap"
-      rel="stylesheet"
+    <meta
+      name="theme-color"
+      content="#f1f1f1"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#1b1b1b"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta
+      name="description"
+      content="A simple, focused place to plan and complete your daily tasks."
     />
     <link rel="icon" type="image/x-icon" href="checklist.webp" />
-    <title>ToDos List</title>
+    <title>ToDo — Today</title>
   </head>
   <body>
     <div id="root"></div>

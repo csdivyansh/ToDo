@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T11:29:22.214Z",
+  "title": "Design System: ToDo",
+  "extensions": {
+    "colorMeta": {
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Neutral Canvas",
+        "canonical": "light-dark(#f1f1f1, #1b1b1b)",
+        "tonalRamp": ["#111111", "#1b1b1b", "#262626", "#303030", "#474747", "#6a6a6a", "#d4d4d4", "#f1f1f1"]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Astryx Surface",
+        "canonical": "light-dark(#ffffff, #262626)",
+        "tonalRamp": ["#111111", "#1b1b1b", "#262626", "#303030", "#474747", "#6a6a6a", "#d4d4d4", "#ffffff"]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Neutral Accent",
+        "canonical": "light-dark(#1b1b1b, #f1f1f1)",
+        "tonalRamp": ["#111111", "#1b1b1b", "#262626", "#303030", "#474747", "#6a6a6a", "#d4d4d4", "#f1f1f1"]
+      },
+      "on-accent": {
+        "role": "neutral",
+        "displayName": "Accent Text",
+        "canonical": "light-dark(#ffffff, #111111)",
+        "tonalRamp": ["#111111", "#1b1b1b", "#262626", "#303030", "#474747", "#6a6a6a", "#d4d4d4", "#ffffff"]
+      },
+      "text-primary": {
+        "role": "neutral",
+        "displayName": "Primary Text",
+        "canonical": "light-dark(#000000, #ffffff)",
+        "tonalRamp": ["#111111", "#1b1b1b", "#262626", "#303030", "#474747", "#6a6a6a", "#d4d4d4", "#ffffff"]
+      },
+      "text-secondary": {
+        "role": "neutral",
+        "displayName": "Secondary Text",
+        "canonical": "light-dark(#474747, #9e9e9e)",
+        "tonalRamp": ["#111111", "#1b1b1b", "#303030", "#474747", "#6a6a6a", "#919191", "#d4d4d4", "#f1f1f1"]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Fine Divider",
+        "canonical": "light-dark(#00000014, #ffffff1a)",
+        "tonalRamp": ["#111111", "#1b1b1b", "#262626", "#303030", "#474747", "#6a6a6a", "#d4d4d4", "#f1f1f1"]
+      },
+      "info": {
+        "role": "secondary",
+        "displayName": "Information Blue",
+        "canonical": "light-dark(#0074e2, #6d9cfe)",
+        "tonalRamp": ["#003978", "#00458c", "#0067ce", "#0074e2", "#5aa0f8", "#6d9cfe", "#88bcff", "#a1caff"]
+      },
+      "success": {
+        "role": "tertiary",
+        "displayName": "Success Green",
+        "canonical": "light-dark(#198100, #64af4c)",
+        "tonalRamp": ["#00490b", "#0b5615", "#2f7d33", "#198100", "#64af4c", "#6ab26b", "#90ca90", "#bce0bb"]
+      },
+      "error": {
+        "role": "secondary",
+        "displayName": "Error Red",
+        "canonical": "light-dark(#c9303a, #ff705d)",
+        "tonalRamp": ["#76000c", "#8a0011", "#c0262c", "#c9303a", "#de4745", "#ff705d", "#ffaea7", "#ffc4be"]
+      }
+    },
+    "typographyMeta": {
+      "body": {
+        "displayName": "Body",
+        "purpose": "Task content and supporting copy."
+      },
+      "label": {
+        "displayName": "Control Label",
+        "purpose": "Form labels and compact actions."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Dialog and section headings."
+      }
+    },
+    "shadows": [
+      {
+        "name": "dialog",
+        "value": "oklch(0 0 0 / 0.5) 0px 4px 6px 0px, oklch(0 0 0 / 0.7) 0px 12px 24px 0px, oklch(1 0 0 / 0.15) 0px 0px 0px 1px inset",
+        "purpose": "Separate the required account dialog from the task workspace."
+      }
+    ],
+    "motion": [
+      {
+        "name": "control-transition",
+        "value": "125ms with Astryx standard easing",
+        "purpose": "Fast feedback for button, input, and task-row states."
+      },
+      {
+        "name": "celebration",
+        "value": "300ms ease-out",
+        "purpose": "Brief completion feedback when the task list is completed."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "task-workspace-mobile",
+        "value": "600px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Astryx Button used for task creation and account submission.",
+      "html": "<button class=\"ds-primary\">Add task</button>",
+      "css": ".ds-primary { border: 0; border-radius: 10px; padding: 8px 12px; background: var(--color-accent); color: var(--color-on-accent); font: 500 14px/20px Figtree, sans-serif; cursor: pointer; transition: opacity 125ms ease; } .ds-primary:hover { opacity: .9; } .ds-primary:focus-visible { outline: 2px solid var(--color-info); outline-offset: 2px; } .ds-primary:disabled { opacity: .55; cursor: not-allowed; }"
+    },
+    {
+      "name": "Ghost Action",
+      "kind": "button",
+      "description": "Low-emphasis account and task-row action.",
+      "html": "<button class=\"ds-ghost\">Sign in</button>",
+      "css": ".ds-ghost { border: 0; border-radius: 10px; padding: 8px 12px; background: transparent; color: var(--color-text-secondary); font: 500 14px/20px Figtree, sans-serif; cursor: pointer; } .ds-ghost:hover { background: var(--color-background-muted); color: var(--color-text-primary); } .ds-ghost:focus-visible { outline: 2px solid var(--color-info); outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "text-field",
+      "description": "Astryx TextInput with a visible field label.",
+      "html": "<label class=\"ds-field-label\" for=\"ds-username\">Username</label><div class=\"ds-field\"><input id=\"ds-username\" autocomplete=\"username\" /></div>",
+      "css": ".ds-field-label { display: block; margin-bottom: 8px; color: var(--color-text-primary); font: 600 14px/20px Figtree, sans-serif; } .ds-field { border: 1px solid var(--color-border-emphasized); border-radius: 10px; padding: 4px 8px; background: var(--color-background-surface); } .ds-field input { width: 100%; border: 0; outline: 0; background: transparent; color: var(--color-text-primary); font: 400 14px/20px Figtree, sans-serif; } .ds-field:focus-within { outline: 2px solid var(--color-info); outline-offset: 1px; }"
+    },
+    {
+      "name": "Top Navigation",
+      "kind": "nav",
+      "description": "Astryx TopNav inside the AppShell, with brand and account actions.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">ToDo</a><button class=\"ds-ghost\">Sign out</button></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px; border-bottom: 1px solid var(--color-border); color: var(--color-text-primary); font: 500 14px/20px Figtree, sans-serif; } .ds-nav a { color: inherit; text-decoration: none; } .ds-nav a:focus-visible { outline: 2px solid var(--color-info); outline-offset: 2px; }"
+    },
+    {
+      "name": "Completion Summary",
+      "kind": "chip",
+      "description": "Read-only count of completed tasks.",
+      "html": "<p class=\"ds-summary\">1 of 4 complete</p>",
+      "css": ".ds-summary { margin: 0; padding: 6px 8px; border: 1px solid var(--color-border); border-radius: 10px; color: var(--color-text-secondary); font: 400 14px/20px Figtree, sans-serif; }"
+    },
+    {
+      "name": "Task Row",
+      "kind": "custom",
+      "description": "Flat checklist row with completion and labeled actions.",
+      "html": "<li class=\"ds-task-row\"><input type=\"checkbox\" aria-label=\"Mark task complete\" /><span>Review the launch notes</span><button aria-label=\"Edit task\">Edit</button></li>",
+      "css": ".ds-task-row { display: grid; min-height: 36px; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--color-border); color: var(--color-text-primary); font: 400 14px/20px Figtree, sans-serif; } .ds-task-row button { border: 0; border-radius: 10px; padding: 6px 8px; background: transparent; color: var(--color-text-secondary); font: inherit; cursor: pointer; } .ds-task-row button:hover { background: var(--color-background-muted); } .ds-task-row button:focus-visible { outline: 2px solid var(--color-info); outline-offset: 2px; }"
+    },
+    {
+      "name": "Account Dialog",
+      "kind": "custom",
+      "description": "Required authentication surface above the task workspace.",
+      "html": "<dialog class=\"ds-dialog\" open><h2>Create your account</h2><p>Save your tasks and pick up where you left off.</p></dialog>",
+      "css": ".ds-dialog { width: min(100% - 32px, 500px); border: 0; border-radius: 12px; padding: 24px; background: var(--color-background-surface); color: var(--color-text-primary); box-shadow: oklch(0 0 0 / 0.5) 0 4px 6px, oklch(0 0 0 / 0.7) 0 12px 24px, oklch(1 0 0 / 0.15) 0 0 0 1px inset; font-family: Figtree, sans-serif; } .ds-dialog::backdrop { background: var(--color-overlay); } .ds-dialog h2 { margin: 0; font-size: 20px; font-weight: 600; line-height: 28px; } .ds-dialog p { color: var(--color-text-secondary); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Daily Checklist",
+    "overview": "ToDo uses Astryx Core's neutral theme and component grammar rather than a local imitation. Figtree, grayscale surfaces, and a centered checklist keep the interface direct and easy to scan; the system color scheme selects light or dark mode.\n\nThe required account dialog preserves the existing sign-in flow. Once signed in, the task list remains the primary surface, with completion state and actions close to each task.",
+    "keyCharacteristics": [
+      "Astryx Core components and neutral theme tokens are the visual source of truth.",
+      "One centered, uninterrupted daily task list.",
+      "Figtree typography across navigation, content, and controls.",
+      "System light and dark modes with semantic colors reserved for status."
+    ],
+    "rules": [
+      {
+        "name": "The Neutral Accent Rule",
+        "body": "Keep primary controls monochrome; use saturated colors only for semantic status.",
+        "section": "colors"
+      },
+      {
+        "name": "The One-Family Rule",
+        "body": "Use the Astryx theme's Figtree family throughout; do not introduce a second display face.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat List Rule",
+        "body": "Use row dividers for task structure; do not turn individual tasks into floating cards.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use installed Astryx Core components and neutral theme tokens as the source of truth.",
+      "Do preserve system light/dark mode and semantic status colors.",
+      "Do keep the task list as the primary, uninterrupted surface.",
+      "Do keep task actions labeled and keyboard-focusable."
+    ],
+    "donts": [
+      "Don't recreate Astryx controls with native lookalikes or one-off styling.",
+      "Don't introduce a saturated primary-action color.",
+      "Don't wrap individual task rows in decorative cards.",
+      "Don't hide task actions at touch widths."
+    ]
+  }
+}

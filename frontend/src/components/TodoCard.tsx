@@ -1,3 +1,8 @@
+import type { DragEvent } from "react";
+import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
+import { IconButton } from "@astryxdesign/core/IconButton";
+import { Text } from "@astryxdesign/core/Text";
+
 interface Todo {
   text: string;
   completed: boolean;
@@ -9,8 +14,8 @@ interface TodoCardProps {
   isDragging?: boolean;
   isDragOver?: boolean;
   onDragStart?: () => void;
-  onDragOver?: (event: React.DragEvent<HTMLLIElement>) => void;
-  onDrop?: (event: React.DragEvent<HTMLLIElement>) => void;
+  onDragOver?: (event: DragEvent<HTMLLIElement>) => void;
+  onDrop?: (event: DragEvent<HTMLLIElement>) => void;
   onDragEnd?: () => void;
   handleDeleteTodo: (index: number) => void;
   handleEditTodo: (index: number) => void;
@@ -39,24 +44,61 @@ export default function TodoCard({
       onDrop={onDrop}
       onDragEnd={onDragEnd}
     >
-      <button
-        className={`checkboxButton${todo.completed ? " checked" : ""}`}
-        onClick={() => handleToggleComplete(index)}
-        aria-label={todo.completed ? "Mark as incomplete" : "Mark as complete"}
+      <CheckboxInput
+        label={
+          todo.completed
+            ? `Mark ${todo.text} as incomplete`
+            : `Mark ${todo.text} as complete`
+        }
+        isLabelHidden
+        value={todo.completed}
+        onChange={() => handleToggleComplete(index)}
+        size="sm"
+      />
+      <Text
+        as="p"
+        color={todo.completed ? "secondary" : "primary"}
+        hasStrikethrough={todo.completed}
+        wordBreak="break-word"
       >
-        <span aria-hidden="true">{todo.completed ? "✓" : ""}</span>
-      </button>
-      <p style={{ textDecoration: todo.completed ? "line-through" : "none" }}>
         {todo.text}
-      </p>
-      <div className="actionsContainer">
-        <button className="pencilButton" onClick={() => handleEditTodo(index)}>
-          <i className="fa-solid fa-pen-to-square"></i>
-        </button>
-        <button onClick={() => handleDeleteTodo(index)}>
-          <i className="fa-solid fa-trash"></i>
-        </button>
-      </div>
+      </Text>
+      <nav className="actionsContainer" aria-label={`Actions for ${todo.text}`}>
+        <IconButton
+          label={`Edit ${todo.text}`}
+          variant="ghost"
+          size="sm"
+          onClick={() => handleEditTodo(index)}
+          icon={
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path
+                d="m12.8 4.2 3 3M4 16l3.4-.7L16 6.7a1.4 1.4 0 0 0-2-2l-8.6 8.6L4 16Z"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          }
+        />
+        <IconButton
+          label={`Delete ${todo.text}`}
+          variant="destructive"
+          size="sm"
+          onClick={() => handleDeleteTodo(index)}
+          icon={
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path
+                d="M5.5 6.5h9l-.6 9h-7.8l-.6-9ZM8 6.5V4.8h4v1.7M4.5 6.5h11"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          }
+        />
+      </nav>
     </li>
   );
 }

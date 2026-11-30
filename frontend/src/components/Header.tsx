@@ -1,34 +1,32 @@
 import { useState, useEffect } from "react";
+import { Heading } from "@astryxdesign/core/Heading";
+import { Text } from "@astryxdesign/core/Text";
 
 interface HeaderProps {
   userName?: string;
   showWelcome?: boolean;
+  completedCount: number;
+  totalCount: number;
 }
 
-export default function Header({ userName, showWelcome }: HeaderProps) {
-  const [displayText, setDisplayText] = useState<string>("ToDo List");
-  const [isWelcomeText, setIsWelcomeText] = useState<boolean>(false);
-  const [animationKey, setAnimationKey] = useState<number>(0);
+export default function Header({
+  userName,
+  showWelcome,
+  completedCount,
+  totalCount,
+}: HeaderProps) {
+  const [showGreeting, setShowGreeting] = useState(false);
 
   useEffect(() => {
     if (!showWelcome || !userName) {
-      setDisplayText("ToDo List");
-      setIsWelcomeText(false);
+      setShowGreeting(false);
       return;
     }
 
-    // Extract first name from full name
-    const firstName = userName.trim().split(" ")[0];
-    const welcomeText = `Welcome, ${firstName}`;
-
-    setDisplayText(welcomeText);
-    setIsWelcomeText(true);
-    setAnimationKey((value) => value + 1);
+    setShowGreeting(true);
 
     const transitionTimer = window.setTimeout(() => {
-      setDisplayText("ToDo List");
-      setIsWelcomeText(false);
-      setAnimationKey((value) => value + 1);
+      setShowGreeting(false);
     }, 1800);
 
     return () => {
@@ -37,15 +35,22 @@ export default function Header({ userName, showWelcome }: HeaderProps) {
   }, [showWelcome, userName]);
 
   return (
-    <header>
-      <h1 className="header-title">
-        <span
-          key={animationKey}
-          className={`header-text ${isWelcomeText ? "welcome-text" : ""}`}
-        >
-          {displayText}
-        </span>
-      </h1>
-    </header>
+    <section className="page-heading" aria-labelledby="page-title">
+      <header className="page-title-block">
+        <Heading id="page-title" level={1} type="display-2">
+          Today
+        </Heading>
+        <Text as="p" color="secondary">
+          {showGreeting
+            ? `Welcome back, ${userName?.trim().split(" ")[0]}.`
+            : "Make a little progress."}
+        </Text>
+      </header>
+      <Text as="p" color="secondary" className="task-summary" aria-live="polite">
+        {totalCount === 0
+          ? "No tasks yet"
+          : `${completedCount} of ${totalCount} complete`}
+      </Text>
+    </section>
   );
 }
