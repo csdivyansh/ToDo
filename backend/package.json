@@ -1,6 +1,7 @@
 {
   "name": "todo-backend",
   "version": "1.0.0",
+  "packageManager": "pnpm@12.25.1",
   "type": "module",
   "description": "Backend API for Todo App with username validation",
   "main": "server.js",

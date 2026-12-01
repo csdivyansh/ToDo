@@ -71,9 +71,8 @@ A modern, feature-rich todo application built with React, TypeScript, Node.js, E
 
 ### Prerequisites
 
-- Node.js (v16 or higher)
+- Node.js (v18.12 or higher) and pnpm 12.25.1
 - MongoDB (local) or MongoDB Atlas account
-- npm or yarn
 
 ### Clone Repository
 
@@ -84,12 +83,16 @@ cd todo-app
 
 ### Frontend Setup
 
+Run each project in its own terminal, starting from the repository root.
+
 ```bash
+cd frontend
+
 # Install dependencies
-npm install
+pnpm install --frozen-lockfile
 
 # Start development server
-npm run dev
+pnpm dev
 ```
 
 ### Backend Setup
@@ -99,7 +102,7 @@ npm run dev
 cd backend
 
 # Install dependencies
-npm install
+pnpm install --frozen-lockfile
 
 # Create .env file
 echo "MONGODB_URI=your_mongodb_connection_string" > .env
@@ -107,7 +110,7 @@ echo "PORT=5000" >> .env
 echo "JWT_SECRET=your_secret_key_here" >> .env
 
 # Start backend server
-npm run dev
+pnpm dev
 ```
 
 The app will be available at:
@@ -271,17 +274,19 @@ To use your own domain (like todo.csdiv.tech):
 **Frontend:**
 
 ```bash
-npm run dev      # Start development server
-npm run build    # Build for production
-npm run preview  # Preview production build
-npm run lint     # Run ESLint
+cd frontend
+pnpm dev      # Start development server
+pnpm build    # Build for production
+pnpm preview  # Preview production build
+pnpm lint     # Run ESLint
 ```
 
 **Backend:**
 
 ```bash
-npm start        # Start production server
-npm run dev      # Start with nodemon (auto-reload)
+cd backend
+pnpm start    # Start production server
+pnpm dev      # Start with nodemon (auto-reload)
 ```
 
 ## 🤝 Contributing

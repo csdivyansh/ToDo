@@ -2,10 +2,10 @@
 
 ## Deploy to Vercel (Recommended)
 
-### 1. Install Vercel CLI (if not already installed)
+### 1. Check the Vercel CLI
 
 ```bash
-npm install -g vercel
+pnpm dlx vercel --version
 ```
 
 ### 2. Navigate to backend directory
@@ -17,7 +17,7 @@ cd backend
 ### 3. Deploy
 
 ```bash
-vercel --prod
+pnpm dlx vercel --prod
 ```
 
 ### 4. Set Environment Variables
@@ -25,17 +25,17 @@ vercel --prod
 After first deployment, add these secrets:
 
 ```bash
-vercel env add MONGODB_URI production
-# Paste: mongodb+srv://idivyanshv_db_user:QyH0zOj1FvMomvzg@cluster0.wsnxusy.mongodb.net/?appName=Cluster0
+pnpm dlx vercel env add MONGODB_URI production
+# Enter your MongoDB connection string when prompted.
 
-vercel env add JWT_SECRET production
-# Paste: donttodome
+pnpm dlx vercel env add JWT_SECRET production
+# Enter a strong, randomly generated JWT secret when prompted.
 ```
 
 ### 5. Redeploy
 
 ```bash
-vercel --prod
+pnpm dlx vercel --prod
 ```
 
 Your backend will be available at: `https://your-backend.vercel.app`
@@ -53,11 +53,11 @@ Your backend will be available at: `https://your-backend.vercel.app`
 
 ### 2. Configure Build Settings
 
-- **Build Command**: `npm install`
-- **Start Command**: `npm start`
+- **Build Command**: `pnpm install --frozen-lockfile`
+- **Start Command**: `pnpm start`
 - **Environment Variables**:
-  - `MONGODB_URI`: mongodb+srv://idivyanshv_db_user:QyH0zOj1FvMomvzg@cluster0.wsnxusy.mongodb.net/?appName=Cluster0
-  - `JWT_SECRET`: donttodome
+  - `MONGODB_URI`: Set this to your private MongoDB connection string.
+  - `JWT_SECRET`: Set this to a strong, randomly generated secret.
   - `PORT`: 5000
 
 ### 3. Deploy
@@ -70,26 +70,28 @@ Your backend will be available at: `https://your-app.onrender.com`
 
 ## Deploy to Railway (Alternative)
 
-### 1. Install Railway CLI
+### 1. Check the Railway CLI
 
 ```bash
-npm install -g @railway/cli
+pnpm dlx @railway/cli --version
 ```
 
 ### 2. Login and Deploy
 
 ```bash
 cd backend
-railway login
-railway init
-railway up
+pnpm dlx @railway/cli login
+pnpm dlx @railway/cli init
+pnpm dlx @railway/cli up
 ```
 
 ### 3. Set Environment Variables
 
+Replace these placeholders locally with your private values; do not commit real credentials.
+
 ```bash
-railway variables set MONGODB_URI="mongodb+srv://idivyanshv_db_user:QyH0zOj1FvMomvzg@cluster0.wsnxusy.mongodb.net/?appName=Cluster0"
-railway variables set JWT_SECRET="donttodome"
+pnpm dlx @railway/cli variables set MONGODB_URI="your_mongodb_connection_string"
+pnpm dlx @railway/cli variables set JWT_SECRET="your_strong_random_secret"
 ```
 
 ---

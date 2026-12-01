@@ -16,7 +16,7 @@ Backend API for the Todo application with username validation and MongoDB storag
 
 ```bash
 cd backend
-npm install
+pnpm install --frozen-lockfile
 ```
 
 ### 2. Configure Environment Variables
@@ -33,13 +33,13 @@ PORT=5000
 Development mode (with auto-reload):
 
 ```bash
-npm run dev
+pnpm dev
 ```
 
 Production mode:
 
 ```bash
-npm start
+pnpm start
 ```
 
 The server will run on `http://localhost:5000`
