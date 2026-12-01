@@ -28,6 +28,12 @@
     align-items: center;
   }
 
+  .theme-toggle-pill {
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-full);
+    background: var(--color-background-surface);
+  }
+
   .page-heading {
     display: flex;
     align-items: flex-end;
