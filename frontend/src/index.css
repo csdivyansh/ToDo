@@ -28,10 +28,22 @@
     align-items: center;
   }
 
-  .theme-toggle-pill {
-    border: var(--border-width) solid var(--color-border);
-    border-radius: var(--radius-full);
-    background: var(--color-background-surface);
+  .theme-toggle-control {
+    position: relative;
+  }
+
+  .theme-toggle-control-icon {
+    position: absolute;
+    z-index: 2;
+    inset-block-start: 50%;
+    inset-inline-start: var(--spacing-1-5);
+    pointer-events: none;
+    transform: translateY(-50%);
+  }
+
+  .theme-toggle-control--dark .theme-toggle-control-icon {
+    inset-inline-start: auto;
+    inset-inline-end: var(--spacing-1-5);
   }
 
   .page-heading {
