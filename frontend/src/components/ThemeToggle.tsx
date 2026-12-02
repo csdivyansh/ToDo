@@ -12,7 +12,7 @@ function SunGlyph(props: SVGProps<SVGSVGElement>) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.8"
+      strokeWidth="2"
       strokeLinecap="round"
       {...props}
     >
@@ -28,7 +28,7 @@ function MoonGlyph(props: SVGProps<SVGSVGElement>) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.8"
+      strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
       {...props}
@@ -47,29 +47,24 @@ function ThemeToggle({ onChange }: ThemeToggleProps) {
 
   return (
     <HStack
-      className="theme-toggle-pill"
-      gap={1}
-      paddingBlock={0.5}
-      paddingInline={1.5}
+      className={`theme-toggle-control theme-toggle-control--${mode}`}
+      gap={0}
       vAlign="center"
-      width="fit-content"
     >
-      <Icon
-        icon={SunGlyph}
-        size="xsm"
-        color={mode === "light" ? "primary" : "secondary"}
-      />
       <Switch
         label="Dark mode"
         value={mode === "dark"}
         onChange={(isDark) => onChange(isDark ? "dark" : "light")}
         size="sm"
         isLabelHidden
+        width="fit-content"
       />
       <Icon
-        icon={MoonGlyph}
+        className="theme-toggle-control-icon"
+        color="primary"
+        icon={mode === "dark" ? MoonGlyph : SunGlyph}
         size="xsm"
-        color={mode === "dark" ? "primary" : "secondary"}
+        style={{ width: "var(--spacing-2)", height: "var(--spacing-2)" }}
       />
     </HStack>
   );

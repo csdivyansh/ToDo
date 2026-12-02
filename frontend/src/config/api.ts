@@ -1,10 +1,11 @@
 /// <reference types="vite/client" />
 
 // API base URL can be overridden at build time via VITE_API_BASE_URL
-const isDevelopment = import.meta.env.DEV;
 const envApiBase = import.meta.env.VITE_API_BASE_URL as string | undefined;
 
-// Prefer explicit env override, otherwise default to dev/prod sensible values
+const isDevelopment = import.meta.env.DEV;
+
+// Prefer explicit environment configuration, otherwise use local API in development.
 export const API_BASE_URL = envApiBase
   ? envApiBase.replace(/\/$/, "") // trim trailing slash
   : isDevelopment

@@ -396,10 +396,7 @@ function App({ onThemeModeChange }: AppProps) {
       variant="wash"
     >
       {showModal && (
-        <AuthModal
-          onAuthSuccess={handleAuthSuccess}
-          onThemeModeChange={onThemeModeChange}
-        />
+        <AuthModal onAuthSuccess={handleAuthSuccess} />
       )}
       <VStack
         as="section"

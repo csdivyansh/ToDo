@@ -5,20 +5,15 @@ import { HStack } from "@astryxdesign/core/HStack";
 import { Text } from "@astryxdesign/core/Text";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { VStack } from "@astryxdesign/core/VStack";
-import ThemeToggle, { type ColorMode } from "./ThemeToggle";
 import { API_ENDPOINTS } from "../config/api";
 
 interface AuthModalProps {
   onAuthSuccess: (userName: string, name: string, token: string) => void;
-  onThemeModeChange: (mode: ColorMode) => void;
 }
 
 type AuthMode = "login" | "signup";
 
-function AuthModal({
-  onAuthSuccess,
-  onThemeModeChange,
-}: AuthModalProps) {
+function AuthModal({ onAuthSuccess }: AuthModalProps) {
   const [mode, setMode] = useState<AuthMode>("login");
   const [userName, setUserName] = useState("");
   const [name, setName] = useState("");
@@ -196,8 +191,6 @@ function AuthModal({
           }
           hasDivider={false}
         />
-
-        <ThemeToggle onChange={onThemeModeChange} />
 
         <form className="auth-form" onSubmit={handleSubmit} noValidate>
           {mode === "signup" ? (
